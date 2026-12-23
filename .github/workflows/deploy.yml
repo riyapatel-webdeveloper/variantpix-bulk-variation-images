@@ -29,3 +29,5 @@ jobs:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: variantpix-bulk-variation-images
+          # Manual dispatch uses the approved plugin version; release runs use their GitHub release tag.
+          VERSION: ${{ github.event_name == 'workflow_dispatch' && '1.5.13' || github.event.release.tag_name }}
