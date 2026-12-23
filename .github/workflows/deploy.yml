@@ -23,8 +23,8 @@ jobs:
       - name: Deploy plugin
         uses: 10up/action-wordpress-plugin-deploy@2.3.0
         with:
-          # Manual runs are dry-runs only. Publishing a GitHub release performs deployment.
-          dry-run: ${{ github.event_name == 'workflow_dispatch' }}
+          # Manual runs publish the approved plugin version to WordPress.org SVN.
+          dry-run: false
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
