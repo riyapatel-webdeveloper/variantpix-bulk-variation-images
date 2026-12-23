@@ -1,4 +1,7 @@
+/.wordpress-org
 /.git
 /.github
-/.gitignore
-/.distignore
+/node_modules
+
+.distignore
+.gitignore
